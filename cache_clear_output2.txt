@@ -1,0 +1,11 @@
+
+In CheckExceptionOnInvalidReferenceBehaviorPass.php line 116:
+                          
+  The service "security.  
+  listener.user_provider  
+  " has a dependency on   
+  a non-existent service  
+   "fos_user.user_provid  
+  er.username_email".     
+                          
+

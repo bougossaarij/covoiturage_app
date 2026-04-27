@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Réservations{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Mes Réservations</h1>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Historique de mes voyages</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Trajet</th>
+                            <th>Date du trajet</th>
+                            <th>Places réservées</th>
+                            <th>Date réservation</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for booking in bookings %}
+                        <tr>
+                            <td>
+                                <strong>{{ booking.trip.villeDepart }} <i class="fas fa-arrow-right mx-1"></i> {{ booking.trip.villeArrivee }}</strong>
+                            </td>
+                            <td>{{ booking.trip.dateHeureDepart ? booking.trip.dateHeureDepart|date('d/m/Y H:i') : '' }}</td>
+                            <td>{{ booking.nbPlaces }}</td>
+                            <td>{{ booking.dateReservation ? booking.dateReservation|date('d/m/Y') : '' }}</td>
+                            <td>
+                                <span class="badge badge-{{ booking.statut == 'Confirmé' ? 'success' : 'warning' }}">
+                                    {{ booking.statut }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex">
+                                    <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-info btn-circle btn-sm mr-1" title="Consulter">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    {% if is_granted('ROLE_ADMIN') %}
+                                        {% if booking.statut == 'En attente' %}
+                                            <form method="post" action="{{ path('app_booking_confirm', {'id': booking.id}) }}" style="display:inline-block" class="d-inline">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('confirm' ~ booking.id) }}">
+                                                <button type="submit" class="btn btn-success btn-circle btn-sm mr-1" title="Confirmer" onclick="return confirm('Confirmer cette réservation ?');">
+                                                    <i class="fas fa-check"></i>
+                                                </button>
+                                            </form>
+                                        {% endif %}
+                                        <form method="post" action="{{ path('app_booking_delete', {'id': booking.id}) }}" style="display:inline-block" class="d-inline">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ booking.id) }}">
+                                            <button type="submit" class="btn btn-danger btn-circle btn-sm" title="Supprimer" onclick="return confirm('Supprimer cette réservation ?');">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <a href="{{ path('app_booking_edit', {'id': booking.id}) }}" class="btn btn-warning btn-circle btn-sm mr-1" title="Modifier">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form method="post" action="{{ path('app_booking_delete', {'id': booking.id}) }}" onsubmit="return confirm('Annuler cette réservation ?');" style="display:inline-block">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ booking.id) }}">
+                                            <button class="btn btn-danger btn-circle btn-sm" title="Supprimer">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center">Vous n'avez pas encore de réservation.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

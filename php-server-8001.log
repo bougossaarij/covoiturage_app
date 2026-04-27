@@ -1,0 +1,7 @@
+[Fri Apr  3 00:15:18 2026] PHP 8.5.1 Development Server (http://localhost:8001) started
+[Fri Apr  3 00:15:29 2026] [::1]:64252 Accepted
+[Fri Apr  3 00:15:29 2026] [::1]:64252 [200]: GET /login
+[Fri Apr  3 00:15:29 2026] [::1]:64252 Closing
+[Fri Apr  3 00:16:20 2026] [::1]:52559 Accepted
+[Fri Apr  3 00:16:20 2026] [::1]:52559 [200]: GET /login
+[Fri Apr  3 00:16:20 2026] [::1]:52559 Closing

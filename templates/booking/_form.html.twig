@@ -1,0 +1,21 @@
+{{ form_start(form) }}
+    <div class="card bg-gray-100 mb-3 border-left-info">
+        <div class="card-body">
+            <div class="mb-3">
+                <i class="fas fa-route mr-1 text-info"></i> {{ form_label(form.trip, 'Sélectionnez le trajet') }}
+                {{ form_widget(form.trip) }}
+            </div>
+            <div class="mb-3">
+                <i class="fas fa-users mr-1 text-info"></i> {{ form_label(form.nb_places, 'Nombre de places souhaité') }}
+                {{ form_widget(form.nb_places, {'attr': {'placeholder': 'Ex: 2'}}) }}
+            </div>
+        </div>
+    </div>
+    <hr>
+    <button class="btn btn-primary btn-icon-split">
+        <span class="icon text-white-50">
+            <i class="fas fa-check-circle"></i>
+        </span>
+        <span class="text">{{ button_label|default('Confirmer la réservation') }}</span>
+    </button>
+{{ form_end(form) }}

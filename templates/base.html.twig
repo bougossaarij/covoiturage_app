@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{% block title %}CovoitureApp{% endblock %} — Administration</title>
+
+    <!-- FontAwesome -->
+    <link href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700,800" rel="stylesheet">
+    <!-- SB Admin 2 CSS -->
+    <link href="{{ asset('css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link href="{{ asset('vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
+
+    {% block stylesheets %}{% endblock %}
+</head>
+
+<body id="page-top">
+
+{% set isAdmin = is_granted('ROLE_ADMIN') %}
+
+<!-- ==================== PAGE WRAPPER ==================== -->
+<div id="wrapper">
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+        <!-- Logo / Marque -->
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ path('dashboard') }}">
+            <div class="sidebar-brand-icon">
+                <i class="fas fa-car-side"></i>
+            </div>
+            <div class="sidebar-brand-text mx-3">CORIDE</div>
+        </a>
+
+        <hr class="sidebar-divider my-0">
+
+        {% if isAdmin %}
+            <!-- DASHBOARD ADMIN -->
+            <li class="nav-item {% if app.request.attributes.get('_route') == 'dashboard' %}active{% endif %}">
+                <a class="nav-link" href="{{ path('dashboard') }}">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Mon Dashboard</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">MES ACTIVITÉS</div>
+
+            <!-- Gestion des Trajets (Admin) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAdminTrip"
+                   aria-expanded="false" aria-controls="collapseAdminTrip">
+                    <i class="fas fa-fw fa-route"></i>
+                    <span>Trajets</span>
+                </a>
+                <div id="collapseAdminTrip" class="collapse {% if 'trip' in app.request.attributes.get('_route','') %}show{% endif %}"
+                     data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ path('app_trip_explorer') }}">Les trajets</a>
+                        <a class="collapse-item" href="{{ path('app_trip_new') }}">Ajouter un trajet</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Gestion des Passagers (Admin) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAdminUser"
+                   aria-expanded="false" aria-controls="collapseAdminUser">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Passagers</span>
+                </a>
+                <div id="collapseAdminUser" class="collapse {% if 'user' in app.request.attributes.get('_route','') %}show{% endif %}"
+                     data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ path('app_user_index') }}">Les passagers</a>
+                        <a class="collapse-item" href="{{ path('app_user_new') }}">Ajouter un passager</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Gestion des Réservations (Admin) -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAdminBooking"
+                   aria-expanded="false" aria-controls="collapseAdminBooking">
+                    <i class="fas fa-fw fa-calendar-check"></i>
+                    <span>Réservations</span>
+                </a>
+                <div id="collapseAdminBooking" class="collapse {% if 'booking' in app.request.attributes.get('_route','') %}show{% endif %}"
+                     data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ path('app_booking_index') }}">Les réservations</a>
+                    </div>
+                </div>
+            </li>
+
+        {% else %}
+            <!-- DASHBOARD USER -->
+            <li class="nav-item {% if app.request.attributes.get('_route') == 'dashboard' %}active{% endif %}">
+                <a class="nav-link" href="{{ path('dashboard') }}">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Mon Dashboard</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Mes Activités</div>
+
+            <!-- Trajets -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTrip"
+                   aria-expanded="false" aria-controls="collapseTrip">
+                    <i class="fas fa-fw fa-route"></i>
+                    <span>Trajets</span>
+                </a>
+                <div id="collapseTrip" class="collapse {% if 'trip' in app.request.attributes.get('_route','') %}show{% endif %}"
+                     data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ path('app_trip_explorer') }}">Explorer les trajets</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Réservations -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBooking"
+                   aria-expanded="false" aria-controls="collapseBooking">
+                    <i class="fas fa-fw fa-calendar-check"></i>
+                    <span>Réservations</span>
+                </a>
+                <div id="collapseBooking" class="collapse {% if 'booking' in app.request.attributes.get('_route','') %}show{% endif %}"
+                     data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ path('app_booking_index') }}">Mes réservations</a>
+                        <a class="collapse-item" href="{{ path('app_booking_new') }}">Ajouter une réservation</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Favoris -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseFavorite"
+                   aria-expanded="false" aria-controls="collapseFavorite">
+                    <i class="fas fa-fw fa-heart"></i>
+                    <span>Favoris</span>
+                </a>
+                <div id="collapseFavorite" class="collapse {% if 'favorite' in app.request.attributes.get('_route','') %}show{% endif %}"
+                     data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ path('app_favorite_index') }}">Mes favoris</a>
+                        <a class="collapse-item" href="{{ path('app_favorite_new') }}">Ajouter un favori</a>
+                    </div>
+                </div>
+            </li>
+
+        {% endif %}
+
+        <hr class="sidebar-divider d-none d-md-block">
+
+        <!-- Sidebar Toggler -->
+        <div class="text-center d-none d-md-inline">
+            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+        </div>
+
+    </ul>
+    <!-- ==================== /SIDEBAR ==================== -->
+
+    <!-- ==================== CONTENT WRAPPER ==================== -->
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+
+            <!-- ==================== TOPBAR ==================== -->
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <!-- Sidebar Toggle (Mobile) -->
+                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                    <i class="fa fa-bars"></i>
+                </button>
+
+                <!-- Topbar Search -->
+                <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-light border-0 small" placeholder="Rechercher..."
+                               aria-label="Search">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="button">
+                                <i class="fas fa-search fa-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Topbar Navbar right -->
+                <ul class="navbar-nav ml-auto">
+                    <div class="topbar-divider d-none d-sm-block"></div>
+                    <!-- User info -->
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">
+                                {% if app.user %}
+                                    {{ app.user.prenom }} {{ app.user.nom }}
+                                {% else %}
+                                    Visiteur
+                                {% endif %}
+                            </span>
+                            <img class="img-profile rounded-circle"
+                                 src="{{ asset('img/undraw_profile.svg') }}"
+                                 alt="Profil" width="32">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                             aria-labelledby="userDropdown">
+                            {% if app.user %}
+                                <a class="dropdown-item" href="{{ isAdmin ? '#' : path('app_user_show', {id: app.user.id}) }}">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i> {{ isAdmin ? 'Profil Admin' : 'Mon Profil' }}
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="{{ path('app_logout') }}"
+                                   onclick="return confirm('Voulez-vous vous déconnecter ?')">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i> Déconnexion
+                                </a>
+                            {% else %}
+                                <a class="dropdown-item" href="{{ path('app_login') }}">
+                                    <i class="fas fa-sign-in-alt fa-sm fa-fw mr-2 text-gray-400"></i> Connexion
+                                </a>
+                            {% endif %}
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <!-- ==================== /TOPBAR ==================== -->
+
+            <!-- ==================== PAGE CONTENT ==================== -->
+            <div class="container-fluid">
+
+                {# Messages Flash #}
+                {% for type, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ type == 'error' ? 'danger' : (type == 'success' ? 'success' : 'info') }} alert-dismissible fade show" role="alert">
+                            <i class="fas fa-{{ type == 'success' ? 'check-circle' : 'info-circle' }} mr-2"></i>
+                            {{ message }}
+                            <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+
+                {% block body %}{% endblock %}
+
+            </div>
+            <!-- ==================== /PAGE CONTENT ==================== -->
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="sticky-footer bg-white">
+            <div class="container my-auto">
+                <div class="copyright text-center my-auto">
+                    <span>CovoitureApp &copy; {{ "now"|date("Y") }} — Application de Covoiturage Interne</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+    <!-- ==================== /CONTENT WRAPPER ==================== -->
+
+</div>
+<!-- ==================== /PAGE WRAPPER ==================== -->
+
+<!-- Scroll to Top Button -->
+<a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+</a>
+
+<!-- Logout Modal -->
+<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Déconnexion</h5>
+                <button class="close" type="button" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <div class="modal-body">Voulez-vous vraiment vous déconnecter ?</div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">Annuler</button>
+                <a class="btn btn-primary" href="{{ path('app_logout') }}">Déconnexion</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+<script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('vendor/jquery-easing/jquery.easing.min.js') }}"></script>
+<script src="{{ asset('vendor/chart.js/Chart.min.js') }}"></script>
+<script src="{{ asset('vendor/datatables/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('vendor/datatables/dataTables.bootstrap4.min.js') }}"></script>
+<script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
+
+{% block javascripts %}{% endblock %}
+
+</body>
+</html>

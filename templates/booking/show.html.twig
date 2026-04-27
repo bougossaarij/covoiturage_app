@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de la Réservation{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Réservation #{{ booking.id }}</h1>
+        <div>
+            <a href="{{ path('app_booking_index') }}" class="btn btn-secondary btn-sm shadow-sm">
+                <i class="fas fa-arrow-left fa-sm text-white-50"></i> Retour à mes réservations
+            </a>
+            <a href="{{ path('app_booking_edit', {'id': booking.id}) }}" class="btn btn-warning btn-sm shadow-sm">
+                <i class="fas fa-edit fa-sm text-white-50"></i> Modifier
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Informations du voyage</h6>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <th style="width: 200px">Trajet</th>
+                        <td>
+                            <strong>{{ booking.trip.villeDepart }} <i class="fas fa-arrow-right mx-1"></i> {{ booking.trip.villeArrivee }}</strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Date du trajet</th>
+                        <td>{{ booking.trip.dateHeureDepart ? booking.trip.dateHeureDepart|date('d/m/Y à H:i') : '' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Places réservées</th>
+                        <td>{{ booking.nbPlaces }}</td>
+                    </tr>
+                    <tr>
+                        <th>Date de réservation</th>
+                        <td>{{ booking.dateReservation ? booking.dateReservation|date('d/m/Y') : '' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Statut</th>
+                        <td>
+                            <span class="badge badge-{{ booking.statut == 'Confirmé' ? 'success' : 'warning' }}">
+                                {{ booking.statut }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Conducteur</th>
+                        <td>{{ booking.trip.driver.prenom }} {{ booking.trip.driver.nom }} ({{ booking.trip.driver.telephone }})</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="mt-4">
+                {{ include('booking/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+
+In ArrayNode.php line 312:
+                          
+  Unrecognized option "c  
+  srf_token_generator" u  
+  nder "security.firewal  
+  ls.main.form_login". A  
+  vailable options are "  
+  always_use_default_tar  
+  get_path", "check_path  
+  ", "csrf_parameter", "  
+  csrf_token_id", "defau  
+  lt_target_path", "enab  
+  le_csrf", "failure_for  
+  ward", "failure_handle  
+  r", "failure_path", "f  
+  ailure_path_parameter"  
+  , "form_only", "login_  
+  path", "password_param  
+  eter", "post_only", "p  
+  rovider", "remember_me  
+  ", "success_handler",   
+  "target_path_parameter  
+  ", "use_forward", "use  
+  _referer", "username_p  
+  arameter".              
+                          
+

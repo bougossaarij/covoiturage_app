@@ -1,0 +1,3 @@
+# Configuration pour augmenter le timeout d'exécution
+php_value max_execution_time 300
+php_value memory_limit 512M

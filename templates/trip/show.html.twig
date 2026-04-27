@@ -1,0 +1,123 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails du Trajet{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Détails du Trajet #{{ trip.id }}</h1>
+        <div>
+            <a href="{{ path('app_trip_index') }}" class="btn btn-secondary btn-sm shadow-sm">
+                <i class="fas fa-arrow-left fa-sm text-white-50"></i> Retour à mes trajets
+            </a>
+            {% if app.user == trip.driver %}
+                <a href="{{ path('app_trip_edit', {'id': trip.id}) }}" class="btn btn-warning btn-sm shadow-sm">
+                    <i class="fas fa-edit fa-sm text-white-50"></i> Modifier
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Informations du Trajet -->
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Informations générales</h6>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <th style="width: 200px">Départ</th>
+                                <td>{{ trip.villeDepart }}</td>
+                            </tr>
+                            <tr>
+                                <th>Arrivée</th>
+                                <td>{{ trip.villeArrivee }}</td>
+                            </tr>
+                            <tr>
+                                <th>Date / Heure</th>
+                                <td>{{ trip.dateHeureDepart ? trip.dateHeureDepart|date('d/m/Y à H:i') : '' }}</td>
+                            </tr>
+                            <tr>
+                                <th>Prix</th>
+                                <td>{{ trip.prixParPlace }} dt / place</td>
+                            </tr>
+                            <tr>
+                                <th>Places totales</th>
+                                <td>{{ trip.placesTotales }}</td>
+                            </tr>
+                            <tr>
+                                <th>Véhicule / Infos</th>
+                                <td>{{ trip.infosVehicule|nl2br }}</td>
+                            </tr>
+                            <tr>
+                                <th>Conducteur</th>
+                                <td>{{ trip.driver ? trip.driver.nom ~ ' ' ~ trip.driver.prenom : 'Anonyme' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    {% if app.user != trip.driver %}
+                        <div class="mt-4">
+                            <a href="{{ path('app_booking_new', {'trip': trip.id}) }}" class="btn btn-success btn-lg btn-block">
+                                <i class="fas fa-check-circle mr-2"></i>Réserver des places
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Liste des Passagers (Visible par le conducteur ou Admin) -->
+        {% if app.user == trip.driver or is_granted('ROLE_ADMIN') %}
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-success">Passagers inscrits</h6>
+                    <span class="badge badge-success">{{ trip.bookings|length }} réservation(s)</span>
+                </div>
+                <div class="card-body">
+                    {% if trip.bookings|length > 0 %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Passager</th>
+                                        <th>Places</th>
+                                        <th>Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for booking in trip.bookings %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ booking.passenger.nom }} {{ booking.passenger.prenom }}</strong><br>
+                                            <small class="text-muted">{{ booking.passenger.telephone }}</small>
+                                        </td>
+                                        <td>{{ booking.nbPlaces }}</td>
+                                        <td>
+                                            <span class="badge badge-{{ booking.statut == 'Confirmé' ? 'success' : 'warning' }}">
+                                                {{ booking.statut }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-center text-muted my-4">Aucun passager n'est encore inscrit pour ce trajet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if app.user == trip.driver %}
+        <div class="d-flex justify-content-end mt-4">
+            {{ include('trip/_delete_form.html.twig') }}
+        </div>
+    {% endif %}
+{% endblock %}

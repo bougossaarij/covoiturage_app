@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des trajets{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Liste des trajets</h1>
+        <a href="{{ path('app_trip_new') }}" class="btn btn-primary btn-icon-split">
+            <span class="icon text-white-50">
+                <i class="fas fa-plus"></i>
+            </span>
+            <span class="text">Ajouter un trajet</span>
+        </a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Tous les trajets disponibles</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Départ</th>
+                            <th>Arrivée</th>
+                            <th>Date / Heure</th>
+                            <th>Prix</th>
+                            <th>Places</th>
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <th>Conducteur</th>
+                            {% endif %}
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for trip in trips %}
+                        <tr>
+                            <td>{{ trip.villeDepart }}</td>
+                            <td>{{ trip.villeArrivee }}</td>
+                            <td>{{ trip.dateHeureDepart ? trip.dateHeureDepart|date('d/m/Y H:i') : '' }}</td>
+                            <td>{{ trip.prixParPlace }} dt</td>
+                            <td>{{ trip.placesTotales }}</td>
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <td>{{ trip.driver.prenom }} {{ trip.driver.nom }}</td>
+                            {% endif %}
+                            <td>
+                                <div class="d-flex">
+                                    <a href="{{ path('app_trip_show', {'id': trip.id}) }}" class="btn btn-info btn-circle btn-sm mr-1" title="Consulter">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    {% if is_granted('ROLE_ADMIN') %}
+                                        <a href="{{ path('app_trip_edit', {'id': trip.id}) }}" class="btn btn-warning btn-circle btn-sm mr-1" title="Modifier">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form method="post" action="{{ path('app_trip_delete', {'id': trip.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce trajet ?');" style="display:inline-block">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ trip.id) }}">
+                                            <button class="btn btn-danger btn-circle btn-sm" title="Supprimer">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="{% if is_granted('ROLE_ADMIN') %}7{% else %}6{% endif %}" class="text-center">Aucun trajet disponible pour le moment.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Rapports — CarpoolPro</title>
+    <link href="../../public/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link href="../../public/css/sb-admin-2.min.css" rel="stylesheet">
+</head>
+<body id="page-top">
+<div id="wrapper">
+
+    <!-- Sidebar -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+            <div class="sidebar-brand-icon rotate-n-15"><i class="fas fa-car-side"></i></div>
+            <div class="sidebar-brand-text mx-3">CarpoolPro</div>
+        </a>
+        <hr class="sidebar-divider my-0">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-fw fa-tachometer-alt"></i><span>Tableau de bord</span></a></li>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Gestion</div>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTrips">
+                <i class="fas fa-fw fa-route"></i><span>Gestion des Trajets</span>
+            </a>
+            <div id="collapseTrips" class="collapse" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Trajets :</h6>
+                    <a class="collapse-item" href="../task/form.html"><i class="fas fa-plus fa-sm mr-1"></i> Publier un trajet</a>
+                    <a class="collapse-item" href="../task/index.html"><i class="fas fa-list fa-sm mr-1"></i> Liste des trajets</a>
+                </div>
+            </div>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers">
+                <i class="fas fa-fw fa-users"></i><span>Gestion des Passagers</span>
+            </a>
+            <div id="collapseUsers" class="collapse" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Passagers :</h6>
+                    <a class="collapse-item" href="../user/form.html"><i class="fas fa-user-plus fa-sm mr-1"></i> Ajouter un passager</a>
+                    <a class="collapse-item" href="../user/index.html"><i class="fas fa-users fa-sm mr-1"></i> Liste des passagers</a>
+                </div>
+            </div>
+        </li>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Rapports</div>
+        <li class="nav-item active"><a class="nav-link" href="reports.html"><i class="fas fa-fw fa-chart-bar"></i><span>Rapports &amp; Stats</span></a></li>
+        <hr class="sidebar-divider d-none d-md-block">
+        <div class="text-center d-none d-md-inline"><button class="rounded-circle border-0" id="sidebarToggle"></button></div>
+    </ul>
+
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3"><i class="fa fa-bars"></i></button>
+                <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search" action="../task/index.html">
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-light border-0 small" placeholder="Rechercher un trajet...">
+                        <div class="input-group-append"><button class="btn btn-primary" type="submit"><i class="fas fa-search fa-sm"></i></button></div>
+                    </div>
+                </form>
+                <ul class="navbar-nav ml-auto">
+                    <div class="topbar-divider d-none d-sm-block"></div>
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown">
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">jean.dupont</span>
+                            <img class="img-profile rounded-circle" src="../../public/img/undraw_profile.svg">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in">
+                            <a class="dropdown-item" href="#"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>Mon Profil</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="../security/login.html"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>Déconnexion</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container-fluid">
+
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h1 class="h3 mb-0 text-gray-800">
+                        <i class="fas fa-chart-bar text-primary mr-2"></i>
+                        Rapports &amp; Statistiques
+                    </h1>
+                </div>
+
+                <!-- Stat cards -->
+                <div class="row">
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-primary shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Trajets</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">42</div>
+                                    </div>
+                                    <div class="col-auto"><i class="fas fa-route fa-2x text-gray-300"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-success shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Réservations</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">25</div>
+                                        <div class="small text-muted">60% confirmées</div>
+                                    </div>
+                                    <div class="col-auto"><i class="fas fa-bookmark fa-2x text-gray-300"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-warning shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Trajets ouverts</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">14</div>
+                                    </div>
+                                    <div class="col-auto"><i class="fas fa-car-side fa-2x text-gray-300"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-info shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Favoris</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">12</div>
+                                    </div>
+                                    <div class="col-auto"><i class="fas fa-heart fa-2x text-gray-300"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="row">
+                    <div class="col-lg-7 mb-4">
+                        <div class="card shadow">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-chart-bar mr-1"></i> Trajets par conducteur</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-bar" style="height:300px; position:relative;">
+                                    <canvas id="barChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 mb-4">
+                        <div class="card shadow">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-chart-pie mr-1"></i> Répartition par statut</h6>
+                            </div>
+                            <div class="card-body">
+                                <div style="height:260px; position:relative;"><canvas id="statusChart"></canvas></div>
+                                <div class="mt-3 text-center small">
+                                    <span class="mr-2"><i class="fas fa-circle text-secondary"></i> À faire (3)</span>
+                                    <span class="mr-2"><i class="fas fa-circle text-warning"></i> En cours (14)</span>
+                                    <span class="mr-2"><i class="fas fa-circle text-success"></i> Terminé (25)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trajets en retard -->
+                <div class="card shadow mb-4 border-left-danger">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-danger"><i class="fas fa-exclamation-triangle mr-1"></i> Trajets en retard (4)</h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="thead-light">
+                                    <tr><th>#</th><th>Trajet</th><th>Conducteur</th><th>Départ</th><th>Action</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#7</td>
+                                        <td class="font-weight-bold">Audit sécurité serveur</td>
+                                        <td>marie.leroy</td>
+                                        <td class="text-danger font-weight-bold">28/03/2026</td>
+                                        <td>
+                                            <a href="../task/show.html" class="btn btn-info btn-sm"><i class="fas fa-eye fa-sm"></i></a>
+                                            <a href="../task/form.html" class="btn btn-warning btn-sm"><i class="fas fa-edit fa-sm"></i></a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#12</td>
+                                        <td class="font-weight-bold">Intégration API paiement</td>
+                                        <td>pierre.martin</td>
+                                        <td class="text-danger font-weight-bold">30/03/2026</td>
+                                        <td>
+                                            <a href="../task/show.html" class="btn btn-info btn-sm"><i class="fas fa-eye fa-sm"></i></a>
+                                            <a href="../task/form.html" class="btn btn-warning btn-sm"><i class="fas fa-edit fa-sm"></i></a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#18</td>
+                                        <td class="font-weight-bold">Rédiger rapport Q1</td>
+                                        <td>sophie.blanc</td>
+                                        <td class="text-danger font-weight-bold">31/03/2026</td>
+                                        <td>
+                                            <a href="../task/show.html" class="btn btn-info btn-sm"><i class="fas fa-eye fa-sm"></i></a>
+                                            <a href="../task/form.html" class="btn btn-warning btn-sm"><i class="fas fa-edit fa-sm"></i></a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance par conducteur -->
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-users mr-1"></i> Performance par conducteur</h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover mb-0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>Collaborateur</th>
+                                        <th class="text-center">Assignées</th>
+                                        <th class="text-center">Terminées</th>
+                                        <th class="text-center">En cours</th>
+                                        <th class="text-center">À faire</th>
+                                        <th style="width:200px;">Progression</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mr-2" style="width:28px;height:28px;font-size:11px;font-weight:bold;">J</div>
+                                                <div><strong>jean.dupont</strong><br><small class="text-muted">Manager</small></div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center font-weight-bold">12</td>
+                                        <td class="text-center text-success font-weight-bold">8</td>
+                                        <td class="text-center text-warning font-weight-bold">3</td>
+                                        <td class="text-center text-secondary font-weight-bold">1</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress flex-grow-1 mr-2" style="height:8px;"><div class="progress-bar bg-success" style="width:67%"></div></div>
+                                                <span class="small font-weight-bold">67%</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="rounded-circle bg-info text-white d-flex align-items-center justify-content-center mr-2" style="width:28px;height:28px;font-size:11px;font-weight:bold;">M</div>
+                                                <div><strong>marie.leroy</strong><br><small class="text-muted">Collaborateur</small></div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center font-weight-bold">10</td>
+                                        <td class="text-center text-success font-weight-bold">7</td>
+                                        <td class="text-center text-warning font-weight-bold">2</td>
+                                        <td class="text-center text-secondary font-weight-bold">1</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress flex-grow-1 mr-2" style="height:8px;"><div class="progress-bar bg-success" style="width:70%"></div></div>
+                                                <span class="small font-weight-bold">70%</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mr-2" style="width:28px;height:28px;font-size:11px;font-weight:bold;">P</div>
+                                                <div><strong>pierre.martin</strong><br><small class="text-muted">Collaborateur</small></div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center font-weight-bold">8</td>
+                                        <td class="text-center text-success font-weight-bold">5</td>
+                                        <td class="text-center text-warning font-weight-bold">2</td>
+                                        <td class="text-center text-secondary font-weight-bold">1</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress flex-grow-1 mr-2" style="height:8px;"><div class="progress-bar bg-success" style="width:63%"></div></div>
+                                                <span class="small font-weight-bold">63%</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="rounded-circle bg-info text-white d-flex align-items-center justify-content-center mr-2" style="width:28px;height:28px;font-size:11px;font-weight:bold;">S</div>
+                                                <div><strong>sophie.blanc</strong><br><small class="text-muted">Collaborateur</small></div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center font-weight-bold">7</td>
+                                        <td class="text-center text-success font-weight-bold">4</td>
+                                        <td class="text-center text-warning font-weight-bold">2</td>
+                                        <td class="text-center text-secondary font-weight-bold">1</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress flex-grow-1 mr-2" style="height:8px;"><div class="progress-bar bg-success" style="width:57%"></div></div>
+                                                <span class="small font-weight-bold">57%</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer class="sticky-footer bg-white">
+            <div class="container my-auto">
+                <div class="copyright text-center my-auto">
+                    <span>CarpoolPro &copy; 2026 — Enseignante : Houria El Ghoul</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
+<script src="../../public/vendor/jquery/jquery.min.js"></script>
+<script src="../../public/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../../public/vendor/jquery-easing/jquery.easing.min.js"></script>
+<script src="../../public/js/sb-admin-2.min.js"></script>
+<script src="../../public/vendor/chart.js/Chart.min.js"></script>
+<script>
+var usersData = [
+    { name: "jean.dupont",   done: 8, inProgress: 3, todo: 1 },
+    { name: "marie.leroy",   done: 7, inProgress: 2, todo: 1 },
+    { name: "pierre.martin", done: 5, inProgress: 2, todo: 1 },
+    { name: "sophie.blanc",  done: 4, inProgress: 2, todo: 1 }
+];
+new Chart(document.getElementById('barChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+        labels: usersData.map(u => u.name),
+        datasets: [
+            { label: 'Terminées',  data: usersData.map(u => u.done),       backgroundColor: '#1cc88a' },
+            { label: 'En cours',   data: usersData.map(u => u.inProgress), backgroundColor: '#f6c23e' },
+            { label: 'À faire',    data: usersData.map(u => u.todo),        backgroundColor: '#858796' }
+        ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } } }
+});
+new Chart(document.getElementById('statusChart').getContext('2d'), {
+    type: 'doughnut',
+    data: {
+        labels: ['À faire', 'En cours', 'Terminé'],
+        datasets: [{ data: [3, 14, 25], backgroundColor: ['#858796', '#f6c23e', '#1cc88a'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, cutout: '65%' }
+});
+</script>
+</body>
+</html>

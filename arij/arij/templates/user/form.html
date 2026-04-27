@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Nouvel Passager — CarpoolPro</title>
+    <link href="../../public/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link href="../../public/css/sb-admin-2.min.css" rel="stylesheet">
+</head>
+<body id="page-top">
+<div id="wrapper">
+
+    <!-- Sidebar -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="../dashboard/index.html">
+            <div class="sidebar-brand-icon rotate-n-15"><i class="fas fa-car-side"></i></div>
+            <div class="sidebar-brand-text mx-3">CarpoolPro</div>
+        </a>
+        <hr class="sidebar-divider my-0">
+        <li class="nav-item"><a class="nav-link" href="../dashboard/index.html"><i class="fas fa-fw fa-tachometer-alt"></i><span>Tableau de bord</span></a></li>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Gestion</div>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTasks">
+                <i class="fas fa-fw fa-route"></i><span>Gestion des Trajets</span>
+            </a>
+            <div id="collapseUsers" class="collapse show" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Trajets :</h6>
+                    <a class="collapse-item" href="../task/form.html"><i class="fas fa-plus fa-sm mr-1"></i> Publier un trajet</a>
+                    <a class="collapse-item" href="../task/index.html"><i class="fas fa-list fa-sm mr-1"></i> Liste des trajets</a>
+                </div>
+            </div>
+        </li>
+        <li class="nav-item active">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers">
+                <i class="fas fa-fw fa-users"></i><span>Gestion des Utilisateurs</span>
+            </a>
+            <div id="collapseUsers" class="collapse show" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Collaborateurs :</h6>
+                    <a class="collapse-item active" href="form.html"><i class="fas fa-user-plus fa-sm mr-1"></i> Ajouter un utilisateur</a>
+                    <a class="collapse-item" href="index.html"><i class="fas fa-users fa-sm mr-1"></i> Liste des utilisateurs</a>
+                </div>
+            </div>
+        </li>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Rapports</div>
+        <li class="nav-item"><a class="nav-link" href="../dashboard/reports.html"><i class="fas fa-fw fa-chart-bar"></i><span>Rapports &amp; Stats</span></a></li>
+        <hr class="sidebar-divider d-none d-md-block">
+        <div class="text-center d-none d-md-inline"><button class="rounded-circle border-0" id="sidebarToggle"></button></div>
+    </ul>
+
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3"><i class="fa fa-bars"></i></button>
+                <ul class="navbar-nav ml-auto">
+                    <div class="topbar-divider d-none d-sm-block"></div>
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown">
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">jean.dupont</span>
+                            <img class="img-profile rounded-circle" src="../../public/img/undraw_profile.svg">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in">
+                            <a class="dropdown-item" href="#"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>Mon Profil</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="../security/login.html"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>Déconnexion</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container-fluid">
+
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h1 class="h3 mb-0 text-gray-800">
+                        <i class="fas fa-user-plus text-success mr-2"></i> Nouvel passager
+                    </h1>
+                    <a href="index.html" class="btn btn-sm btn-secondary shadow-sm">
+                        <i class="fas fa-arrow-left fa-sm mr-1"></i> Retour à la liste
+                    </a>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-7">
+                        <div class="card shadow mb-4">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary">
+                                    <i class="fas fa-user-cog mr-1"></i> Créer un compte utilisateur
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <form method="POST" action="index.html">
+
+                                    <!-- Nom d'utilisateur -->
+                                    <div class="form-group">
+                                        <label for="username" class="font-weight-bold">Nom d'utilisateur <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i class="fas fa-user"></i></span></div>
+                                            <input type="text" id="username" name="username" class="form-control"
+                                                   placeholder="Ex : jean.dupont" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Email -->
+                                    <div class="form-group">
+                                        <label for="email" class="font-weight-bold">Adresse email <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i class="fas fa-envelope"></i></span></div>
+                                            <input type="email" id="email" name="email" class="form-control"
+                                                   placeholder="Ex : jean.dupont@email.com" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Mot de passe -->
+                                    <div class="form-group">
+                                        <label for="password" class="font-weight-bold">Mot de passe <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i class="fas fa-lock"></i></span></div>
+                                            <input type="password" id="password" name="password" class="form-control"
+                                                   placeholder="Minimum 6 caractères" required minlength="6">
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                                    <i class="fas fa-eye" id="eyeIcon"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Rôle -->
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Rôle <span class="text-danger">*</span></label>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="card border-2 border-info h-100" id="cardCollaborateur"
+                                                     style="cursor:pointer;" onclick="selectRole('ROLE_USER', this)">
+                                                    <div class="card-body text-center py-3">
+                                                        <i class="fas fa-user fa-2x text-info mb-2"></i>
+                                                        <div class="font-weight-bold">Passager</div>
+                                                        <small class="text-muted">Réserve des places et consulte son historique</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="card border-2 border-light h-100" id="cardManager"
+                                                     style="cursor:pointer;" onclick="selectRole('ROLE_MANAGER', this)">
+                                                    <div class="card-body text-center py-3">
+                                                        <i class="fas fa-car-side fa-2x text-primary mb-2"></i>
+                                                        <div class="font-weight-bold">Conducteur</div>
+                                                        <small class="text-muted">Publie des trajets et gère les réservations</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" id="role" name="role" value="ROLE_USER">
+                                    </div>
+
+                                    <hr>
+                                    <div class="d-flex justify-content-between">
+                                        <a href="index.html" class="btn btn-secondary">
+                                            <i class="fas fa-times mr-1"></i> Annuler
+                                        </a>
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="fas fa-user-plus mr-1"></i> Créer l'utilisateur
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer class="sticky-footer bg-white">
+            <div class="container my-auto"><div class="copyright text-center my-auto"><span>CarpoolPro &copy; 2026 — Enseignante : Houria El Ghoul</span></div></div>
+        </footer>
+    </div>
+</div>
+
+<a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
+<script src="../../public/vendor/jquery/jquery.min.js"></script>
+<script src="../../public/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../../public/vendor/jquery-easing/jquery.easing.min.js"></script>
+<script src="../../public/js/sb-admin-2.min.js"></script>
+<script>
+document.getElementById('togglePassword').addEventListener('click', function() {
+    var input = document.getElementById('password');
+    var icon  = document.getElementById('eyeIcon');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+});
+
+function selectRole(role, card) {
+    document.querySelectorAll('.card.border-2').forEach(function(c) {
+        c.classList.remove('border-primary', 'border-info');
+        c.classList.add('border-light');
+    });
+    card.classList.remove('border-light');
+    card.classList.add(role === 'ROLE_MANAGER' ? 'border-primary' : 'border-info');
+    document.getElementById('role').value = role;
+}
+</script>
+</body>
+</html>

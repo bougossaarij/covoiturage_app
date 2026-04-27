@@ -1,0 +1,31 @@
+[Fri Apr  3 00:21:21 2026] PHP 8.5.1 Development Server (http://127.0.0.1:8000) started
+[Fri Apr  3 00:21:46 2026] 127.0.0.1:61939 Accepted
+[Fri Apr  3 00:21:46 2026] 127.0.0.1:56834 Accepted
+[Fri Apr  3 00:21:46 2026] 127.0.0.1:61939 [200]: GET /login
+[Fri Apr  3 00:21:46 2026] 127.0.0.1:61939 Closing
+[Fri Apr  3 00:24:48 2026] 127.0.0.1:56834 Closed without sending a request; it was probably just an unused speculative preconnection
+[Fri Apr  3 00:24:48 2026] 127.0.0.1:56834 Closing
+[Fri Apr  3 00:27:31 2026] 127.0.0.1:51728 Accepted
+[Fri Apr  3 00:27:31 2026] 127.0.0.1:63561 Accepted
+[Fri Apr  3 00:27:31 2026] 127.0.0.1:63561 [200]: GET /login
+[Fri Apr  3 00:27:31 2026] 127.0.0.1:63561 Closing
+[Fri Apr  3 00:28:52 2026] 127.0.0.1:51728 Closed without sending a request; it was probably just an unused speculative preconnection
+[Fri Apr  3 00:28:52 2026] 127.0.0.1:51728 Closing
+[Fri Apr  3 00:35:06 2026] 127.0.0.1:49999 Accepted
+[Fri Apr  3 00:35:06 2026] 127.0.0.1:51199 Accepted
+[Fri Apr  3 00:35:06 2026] 127.0.0.1:51199 [200]: GET /dashboard
+[Fri Apr  3 00:35:06 2026] 127.0.0.1:51199 Closing
+[Fri Apr  3 00:36:44 2026] 127.0.0.1:49999 Closed without sending a request; it was probably just an unused speculative preconnection
+[Fri Apr  3 00:36:44 2026] 127.0.0.1:49999 Closing
+[Fri Apr  3 00:37:33 2026] 127.0.0.1:57928 Accepted
+[Fri Apr  3 00:37:33 2026] 127.0.0.1:53338 Accepted
+[Fri Apr  3 00:37:33 2026] 127.0.0.1:57928 [200]: GET /dashboard
+[Fri Apr  3 00:37:33 2026] 127.0.0.1:57928 Closing
+[Fri Apr  3 00:37:42 2026] 127.0.0.1:59934 Accepted
+[Fri Apr  3 00:37:43 2026] 127.0.0.1:53338 [200]: GET /covoiturage
+[Fri Apr  3 00:37:43 2026] 127.0.0.1:53338 Closing
+[Fri Apr  3 00:38:53 2026] 127.0.0.1:59938 Accepted
+[Fri Apr  3 00:38:53 2026] 127.0.0.1:59938 [200]: GET /login
+[Fri Apr  3 00:38:53 2026] 127.0.0.1:59938 Closing
+[Fri Apr  3 00:39:08 2026] 127.0.0.1:59934 Closed without sending a request; it was probably just an unused speculative preconnection
+[Fri Apr  3 00:39:08 2026] 127.0.0.1:59934 Closing

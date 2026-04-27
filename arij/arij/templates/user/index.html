@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Gestion des Passagers — CarpoolPro</title>
+    <link href="../../public/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link href="../../public/css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="../../public/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+</head>
+<body id="page-top">
+<div id="wrapper">
+
+    <!-- Sidebar -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="../dashboard/index.html">
+            <div class="sidebar-brand-icon rotate-n-15"><i class="fas fa-car-side"></i></div>
+            <div class="sidebar-brand-text mx-3">CarpoolPro</div>
+        </a>
+        <hr class="sidebar-divider my-0">
+        <li class="nav-item"><a class="nav-link" href="../dashboard/index.html"><i class="fas fa-fw fa-tachometer-alt"></i><span>Tableau de bord</span></a></li>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Gestion</div>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTasks">
+                <i class="fas fa-fw fa-route"></i><span>Gestion des Trajets</span>
+            </a>
+            <div id="collapseUsers" class="collapse show" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Trajets :</h6>
+                    <a class="collapse-item" href="../task/form.html"><i class="fas fa-plus fa-sm mr-1"></i> Publier un trajet</a>
+                    <a class="collapse-item active" href="index.html"><i class="fas fa-list fa-sm mr-1"></i> Liste des trajets</a>
+                </div>
+            </div>
+        </li>
+        <li class="nav-item active">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers">
+                <i class="fas fa-fw fa-users"></i><span>Gestion des Utilisateurs</span>
+            </a>
+            <div id="collapseUsers" class="collapse show" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Collaborateurs :</h6>
+                    <a class="collapse-item" href="form.html"><i class="fas fa-user-plus fa-sm mr-1"></i> Ajouter un utilisateur</a>
+                    <a class="collapse-item active" href="index.html"><i class="fas fa-users fa-sm mr-1"></i> Liste des utilisateurs</a>
+                </div>
+            </div>
+        </li>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Rapports</div>
+        <li class="nav-item"><a class="nav-link" href="../dashboard/reports.html"><i class="fas fa-fw fa-chart-bar"></i><span>Rapports &amp; Stats</span></a></li>
+        <hr class="sidebar-divider d-none d-md-block">
+        <div class="text-center d-none d-md-inline"><button class="rounded-circle border-0" id="sidebarToggle"></button></div>
+    </ul>
+
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3"><i class="fa fa-bars"></i></button>
+                <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search" action="../task/index.html">
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-light border-0 small" placeholder="Rechercher un trajet...">
+                        <div class="input-group-append"><button class="btn btn-primary" type="submit"><i class="fas fa-search fa-sm"></i></button></div>
+                    </div>
+                </form>
+                <ul class="navbar-nav ml-auto">
+                    <div class="topbar-divider d-none d-sm-block"></div>
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown">
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">jean.dupont</span>
+                            <img class="img-profile rounded-circle" src="../../public/img/undraw_profile.svg">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in">
+                            <a class="dropdown-item" href="#"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>Mon Profil</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="../security/login.html"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>Déconnexion</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container-fluid">
+
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h1 class="h3 mb-0 text-gray-800">
+                        <i class="fas fa-users text-primary mr-2"></i> Gestion des Passagers
+                    </h1>
+                    <a href="form.html" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+                        <i class="fas fa-user-plus fa-sm text-white-50 mr-1"></i> Ajouter un passager
+                    </a>
+                </div>
+
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-table mr-1"></i> Utilisateurs (4)</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="usersTable" width="100%">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th style="width:60px;">#ID</th>
+                                        <th>Passager</th>
+                                        <th>Email</th>
+                                        <th style="width:140px;">Statut</th>
+                                        <th style="width:110px;">Trajets</th>
+                                        <th style="width:160px; text-align:center;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center font-weight-bold text-muted">#1</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mr-2" style="width:32px;height:32px;font-weight:bold;flex-shrink:0;">J</div>
+                                                <strong>jean.dupont</strong>
+                                            </div>
+                                        </td>
+                                        <td>jean.dupont@carpoolpro.fr</td>
+                                        <td class="text-center"><span class="badge badge-pill badge-primary">Manager</span></td>
+                                        <td class="text-center"><span class="badge badge-secondary">12 trajets</span></td>
+                                        <td class="text-center">
+                                            <a href="show.html" class="btn btn-info btn-sm" title="Consulter"><i class="fas fa-eye fa-sm"></i></a>
+                                            <a href="form.html" class="btn btn-warning btn-sm" title="Modifier"><i class="fas fa-edit fa-sm"></i></a>
+                                            <button class="btn btn-warning btn-sm" title="Suspendre" onclick="return confirm('Suspendre ce passager ?')"><i class="fas fa-user-slash fa-sm"></i></button>
+                                            <button class="btn btn-danger btn-sm" disabled title="Vous ne pouvez pas bannir votre propre compte"><i class="fas fa-ban fa-sm"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center font-weight-bold text-muted">#2</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="rounded-circle bg-info text-white d-flex align-items-center justify-content-center mr-2" style="width:32px;height:32px;font-weight:bold;flex-shrink:0;">M</div>
+                                                <strong>marie.leroy</strong>
+                                            </div>
+                                        </td>
+                                        <td>marie.leroy@carpoolpro.fr</td>
+                                        <td class="text-center"><span class="badge badge-pill badge-info">Collaborateur</span></td>
+                                        <td class="text-center"><span class="badge badge-secondary">10 trajets</span></td>
+                                        <td class="text-center">
+                                            <a href="show.html" class="btn btn-info btn-sm"><i class="fas fa-eye fa-sm"></i></a>
+                                            <a href="form.html" class="btn btn-warning btn-sm"><i class="fas fa-edit fa-sm"></i></a>
+                                            <button class="btn btn-warning btn-sm" onclick="return confirm('Suspendre marie.leroy ?');" title="Suspendre"><i class="fas fa-user-slash fa-sm"></i></button>
+                                            <button class="btn btn-danger btn-sm" onclick="return confirm('Bannir marie.leroy ?');" title="Bannir"><i class="fas fa-ban fa-sm"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center font-weight-bold text-muted">#3</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mr-2" style="width:32px;height:32px;font-weight:bold;flex-shrink:0;">P</div>
+                                                <strong>pierre.martin</strong>
+                                            </div>
+                                        </td>
+                                        <td>pierre.martin@carpoolpro.fr</td>
+                                        <td class="text-center"><span class="badge badge-pill badge-info">Collaborateur</span></td>
+                                        <td class="text-center"><span class="badge badge-secondary">8 trajets</span></td>
+                                        <td class="text-center">
+                                            <a href="show.html" class="btn btn-info btn-sm"><i class="fas fa-eye fa-sm"></i></a>
+                                            <a href="form.html" class="btn btn-warning btn-sm"><i class="fas fa-edit fa-sm"></i></a>
+                                            <button class="btn btn-warning btn-sm" onclick="return confirm('Suspendre pierre.martin ?');" title="Suspendre"><i class="fas fa-user-slash fa-sm"></i></button>
+                                            <button class="btn btn-danger btn-sm" onclick="return confirm('Bannir pierre.martin ?');" title="Bannir"><i class="fas fa-ban fa-sm"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center font-weight-bold text-muted">#4</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="rounded-circle bg-info text-white d-flex align-items-center justify-content-center mr-2" style="width:32px;height:32px;font-weight:bold;flex-shrink:0;">S</div>
+                                                <strong>sophie.blanc</strong>
+                                            </div>
+                                        </td>
+                                        <td>sophie.blanc@carpoolpro.fr</td>
+                                        <td class="text-center"><span class="badge badge-pill badge-info">Collaborateur</span></td>
+                                        <td class="text-center"><span class="badge badge-secondary">7 trajets</span></td>
+                                        <td class="text-center">
+                                            <a href="show.html" class="btn btn-info btn-sm"><i class="fas fa-eye fa-sm"></i></a>
+                                            <a href="form.html" class="btn btn-warning btn-sm"><i class="fas fa-edit fa-sm"></i></a>
+                                            <button class="btn btn-warning btn-sm" onclick="return confirm('Suspendre sophie.blanc ?');" title="Suspendre"><i class="fas fa-user-slash fa-sm"></i></button>
+                                            <button class="btn btn-danger btn-sm" onclick="return confirm('Bannir sophie.blanc ?');" title="Bannir"><i class="fas fa-ban fa-sm"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer class="sticky-footer bg-white">
+            <div class="container my-auto"><div class="copyright text-center my-auto"><span>CarpoolPro &copy; 2026 — Enseignante : Houria El Ghoul</span></div></div>
+        </footer>
+    </div>
+</div>
+
+<a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
+<script src="../../public/vendor/jquery/jquery.min.js"></script>
+<script src="../../public/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../../public/vendor/jquery-easing/jquery.easing.min.js"></script>
+<script src="../../public/js/sb-admin-2.min.js"></script>
+<script src="../../public/vendor/datatables/jquery.dataTables.min.js"></script>
+<script src="../../public/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+<script>
+$(document).ready(function() {
+    $('#usersTable').DataTable({
+        "language": { "url": "//cdn.datatables.net/plug-ins/1.10.25/i18n/French.json" },
+        "order": [[0, "asc"]]
+    });
+});
+</script>
+</body>
+</html>

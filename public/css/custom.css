@@ -1,0 +1,12 @@
+.bg-login-image {
+    background: url("../img/covoiturage-bg.jpg") center center no-repeat;
+    background-size: cover;
+    background-color: #4e73df; /* fallback couleur primaire */
+}
+.brand-logo {
+    font-size: 2rem;
+    color: #4e73df;
+}
+.car-icon { 
+    margin-right: 8px; 
+}

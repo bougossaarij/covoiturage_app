@@ -1,0 +1,325 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard - CoRide{% endblock %}
+
+{% block body %}
+<!-- Page Heading -->
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800 font-weight-bold">
+        {{ isAdminView ? 'Console Administration' : 'Mon Dashboard CoRide' }}
+    </h1>
+</div>
+
+<!-- 1. TOP STAT CARDS -->
+<div class="row">
+
+    {% if isAdminView %}
+        <!-- Total Passagers (Admin) -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card shadow h-100 py-2 border-0 border-left-primary">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Passagers Inscrits</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.users_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-200"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Trajets (Admin) -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card shadow h-100 py-2 border-0 border-left-success">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Total Trajets</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.trips_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-car fa-2x text-gray-200"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Réservations (Admin) -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card shadow h-100 py-2 border-0 border-left-info">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Total Réservations</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.bookings_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar fa-2x text-gray-200"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <!-- Total Réservations (User) -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card shadow h-100 py-2 border-0 border-left-info">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Total Réservations</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.bookings_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar fa-2x text-gray-200"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Favoris (User) -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card shadow h-100 py-2 border-0 border-left-warning">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Total Favoris</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.favorites_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-heart fa-2x text-gray-200"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+
+<!-- 2. CHARTS SECTION -->
+<div class="row">
+    <!-- Line Chart: Trajets du mois -->
+    <div class="col-xl-8 col-lg-7">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Trajets du mois (Avril 2026)</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-area">
+                    <canvas id="myAreaChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Donut Chart: Répartition des RÉSERVATIONS -->
+    <div class="col-xl-4 col-lg-5">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Répartition des réservations</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-pie pt-4">
+                    <canvas id="myPieChart"></canvas>
+                </div>
+                <div class="mt-4 text-center small">
+                    <span class="mr-2">
+                        <i class="fas fa-circle text-success"></i> Confirmé
+                    </span>
+                    <span class="mr-2">
+                        <i class="fas fa-circle text-warning"></i> En attente
+                    </span>
+                    <span class="mr-2">
+                        <i class="fas fa-circle text-danger"></i> Annulé
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3. TABLE SECTION: Trajets/Réservations du jour -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">
+            {% if isAdminView %}
+                <i class="fas fa-globe mr-2"></i>Derniers Trajets sur la Plateforme
+            {% else %}
+                <i class="fas fa-calendar-day mr-2"></i>Mes Réservations récentes
+            {% endif %}
+        </h6>
+        <a href="{{ isAdminView ? path('app_trip_new') : path('app_booking_new') }}" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm">
+            + {{ isAdminView ? 'Nouveau Trajet' : 'Ajouter une réservation' }}
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" width="100%" cellspacing="0">
+                <thead class="bg-light">
+                    <tr>
+                        {% if isAdminView %}
+                            <th>Date/Heure</th>
+                            <th>Départ</th>
+                            <th>Arrivée</th>
+                            <th>Prix</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        {% else %}
+                            <th>Trajet</th>
+                            <th>Date du trajet</th>
+                            <th>Places réservées</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if isAdminView %}
+                        {% for trip in todayTrips %}
+                        <tr>
+                            <td class="align-middle">
+                                <i class="fas fa-clock text-primary mr-2"></i> {{ trip.dateHeureDepart|date('H:i') }}
+                            </td>
+                            <td class="align-middle">{{ trip.villeDepart }}</td>
+                            <td class="align-middle">{{ trip.villeArrivee }}</td>
+                            <td class="align-middle">{{ trip.prixParPlace }} dt</td>
+                            <td class="align-middle">
+                                <span class="badge badge-success px-3 py-2 rounded-pill">Actif</span>
+                            </td>
+                            <td class="text-center">
+                                <a href="{{ path('app_trip_show', {id: trip.id}) }}" class="btn btn-info btn-sm btn-circle shadow-sm">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{{ path('app_trip_edit', {id: trip.id}) }}" class="btn btn-warning btn-sm btn-circle shadow-sm">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        {% for booking in todayTrips %}
+                        <tr>
+                            <td class="align-middle">{{ booking.trip.villeDepart }} → {{ booking.trip.villeArrivee }}</td>
+                            <td class="align-middle">{{ booking.trip.dateHeureDepart|date('d/m/Y H:i') }}</td>
+                            <td class="align-middle">{{ booking.nbPlaces }}</td>
+                            <td class="align-middle">
+                                <span class="badge badge-{{ booking.statut == 'Confirmé' ? 'success' : 'warning' }} px-3 py-2 rounded-pill">{{ booking.statut }}</span>
+                            </td>
+                            <td class="text-center">
+                                <a href="{{ path('app_booking_show', {id: booking.id}) }}" class="btn btn-info btn-sm btn-circle shadow-sm">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- 4. BOTTOM ACTION BUTTONS -->
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <a href="{{ isAdmin ? path('app_user_new') : path('app_user_show', {id: app.user.id}) }}" class="btn btn-primary btn-block py-4 shadow action-btn-huge">
+            <i class="fas {{ isAdmin ? 'fa-user-plus' : 'fa-user' }} fa-2x mb-2"></i><br>
+            <span class="font-weight-bold">{{ isAdmin ? 'Ajouter un passager' : 'Mon Profil' }}</span>
+        </a>
+    </div>
+    <div class="col-md-6 mb-4">
+        <a href="{{ isAdmin ? path('app_trip_new') : path('app_trip_explorer') }}" class="btn {{ isAdmin ? 'btn-success' : 'btn-info' }} btn-block py-4 shadow action-btn-huge">
+            <i class="fas {{ isAdmin ? 'fa-calendar-plus' : 'fa-search' }} fa-2x mb-2"></i><br>
+            <span class="font-weight-bold">{{ isAdmin ? 'Nouveau Trajet' : 'Explorer les trajets' }}</span>
+        </a>
+    </div>
+</div>
+
+<style>
+    .action-btn-huge { border-radius: 12px; transition: transform 0.2s; }
+    .action-btn-huge:hover { transform: translateY(-5px); filter: brightness(1.1); }
+    .btn-circle { width: 30px; height: 30px; padding: 6px 0; border-radius: 15px; text-align: center; }
+    .chart-area { height: 300px; }
+    .chart-pie { height: 250px; }
+</style>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    // Set new default font family and font color to mimic Bootstrap's default styling
+    Chart.defaults.global.defaultFontFamily = 'Nunito', '-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+    Chart.defaults.global.defaultFontColor = '#858796';
+
+    // Area Chart Example
+    var ctx = document.getElementById("myAreaChart");
+    var myLineChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: {{ tripsEvolution.labels|json_encode|raw }},
+        datasets: [{
+          label: "Trajets",
+          lineTension: 0.3,
+          backgroundColor: "rgba(78, 115, 223, 0.05)",
+          borderColor: "rgba(78, 115, 223, 1)",
+          pointRadius: 5,
+          pointBackgroundColor: "rgba(78, 115, 223, 1)",
+          pointBorderColor: "rgba(78, 115, 223, 1)",
+          pointHoverRadius: 3,
+          pointHoverBackgroundColor: "rgba(78, 115, 223, 1)",
+          pointHoverBorderColor: "rgba(78, 115, 223, 1)",
+          pointHitRadius: 10,
+          pointBorderWidth: 2,
+          data: {{ tripsEvolution.data|json_encode|raw }},
+        }],
+      },
+      options: {
+        maintainAspectRatio: false,
+        scales: {
+          yAxes: [{
+            ticks: {
+              beginAtZero: true
+            }
+          }]
+        }
+      }
+    });
+
+    // Pie Chart Example
+    var ctxPie = document.getElementById("myPieChart");
+    var myPieChart = new Chart(ctxPie, {
+      type: 'doughnut',
+      data: {
+        labels: ["Confirmé", "En attente", "Annulé"],
+        datasets: [{
+          data: [{{ bookingDistribution.confirmé }}, {{ bookingDistribution.en_attente }}, {{ bookingDistribution.annulé }}],
+          backgroundColor: ['#1cc88a', '#f6c23e', '#e74a3b'],
+          hoverBackgroundColor: ['#17a673', '#dda20a', '#be2617'],
+          hoverBorderColor: "rgba(234, 236, 244, 1)",
+        }],
+      },
+      options: {
+        maintainAspectRatio: false,
+        tooltips: {
+          backgroundColor: "rgb(255,255,255)",
+          bodyFontColor: "#858796",
+          borderColor: '#dddfeb',
+          borderWidth: 1,
+          xPadding: 15,
+          yPadding: 15,
+          displayColors: false,
+          caretPadding: 10,
+        },
+        legend: {
+          display: false
+        },
+        cutoutPercentage: 80,
+      },
+    });
+</script>
+{% endblock %}
